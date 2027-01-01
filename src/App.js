@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 import CommonLogin from './components/CommonLogin';
 import SocialLogin from './components/SocialLogin';
@@ -7,29 +7,23 @@ import LoggedUserDetails from './components/LoggedUserDetails';
 import LineSeparator from './components/LineSeparator';
 
 
-class App extends Component {
-  constructor(props) {
-    super(props);
-    
-    this.state = {
-      isLoggedIn: false,
-      userName: '',
-      userEmail: '',
-      userPicture: ''
-    }
-  }
-  
-  componentWillMount() {
+function App() {
+  const [user, setUser] = useState({
+    isLoggedIn: false,
+    userName: '',
+    userEmail: '',
+    userPicture: ''
+  });
 
-    let updateLoggedUserDetailsState = (response) => {
-      console.log('updateLoggedUserDetailsState');
-      this.setState({
+  useEffect(() => {
+    const updateLoggedUserDetailsState = (response) => {
+      setUser({
         isLoggedIn: true,
         userName: response.name,
         userEmail: response.email,
         userPicture: response.picture.data.url
       });
-    }
+    };
 
     window.fbAsyncInit = function () {
       window.FB.init({
@@ -75,43 +69,42 @@ class App extends Component {
       }(document, 'script', 'facebook-jssdk')
     );
 
-  }
+  }, []);
 
-  handleCommonLogin = (email, password) => {
+  const handleCommonLogin = (email, password) => {
     //Here i could handle this data tho match with user data from the data base
-    this.setState({
+    setUser((previousUser) => ({
+      ...previousUser,
       isLoggedIn: true,
       userEmail: email
-    });
-  }
+    }));
+  };
 
-  render() {
-    let content;
+  let content;
 
-    if (this.state.isLoggedIn) {
-      content = (
-        <LoggedUserDetails 
-          picture={this.state.userPicture}
-          name={this.state.userName}
-          email={this.state.userEmail} />
-      );
-    } else {
-      content = (
-        <div className="signup-form">
-          <Header />
-          <SocialLogin />
-          <LineSeparator />
-          <CommonLogin validateLogin={this.handleCommonLogin}  />
-        </div>
-      );
-    }
-
-    return (
-      <div>
-        {content}
+  if (user.isLoggedIn) {
+    content = (
+      <LoggedUserDetails
+        picture={user.userPicture}
+        name={user.userName}
+        email={user.userEmail} />
+    );
+  } else {
+    content = (
+      <div className="signup-form">
+        <Header />
+        <SocialLogin />
+        <LineSeparator />
+        <CommonLogin validateLogin={handleCommonLogin} />
       </div>
     );
   }
+
+  return (
+    <div>
+      {content}
+    </div>
+  );
 }
 
 export default App;
