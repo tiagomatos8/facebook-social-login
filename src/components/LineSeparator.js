@@ -1,15 +1,13 @@
-import React, { Component } from 'react'
+import React from 'react'
 
-class LineSeparator extends Component {
-  render() {
-    return (
-      <div>
-        <div className='login-line-separator'>
-          <legend align="center">OR</legend>
-        </div>
+function LineSeparator() {
+  return (
+    <div>
+      <div className='login-line-separator'>
+        <legend align="center">OR</legend>
       </div>
-    )
-  }
+    </div>
+  )
 }
 
 export default LineSeparator;
