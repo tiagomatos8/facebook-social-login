@@ -4,10 +4,10 @@
   "private": true,
   "homepage": "https://tiagomatos8.github.io/facebook-social-login",
   "dependencies": {
-    "gh-pages": "^1.2.0",
-    "react": "^16.4.1",
-    "react-dom": "^16.4.1",
-    "react-scripts": "1.1.4"
+    "gh-pages": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-scripts": "^5.0.1"
   },
   "scripts": {
     "predeploy": "npm run build",
